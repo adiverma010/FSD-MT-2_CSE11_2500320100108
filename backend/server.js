@@ -2,12 +2,16 @@ import 'dotenv/config';
 import express from 'express';
 import connectDB from './config/db.js';
 import roomRoutes from './routes/roomRoutes.js';
+import customerRoutes from './routes/customerRoutes.js';
+import bookingRoutes from './routes/bookingRoutes.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use('/api/rooms', roomRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.use((error, _req, res, _next) => {
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
