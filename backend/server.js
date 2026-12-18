@@ -1,0 +1,24 @@
+import 'dotenv/config';
+import express from 'express';
+import connectDB from './config/db.js';
+import roomRoutes from './routes/roomRoutes.js';
+
+const app = express();
+const port = process.env.PORT || 5000;
+
+app.use(express.json());
+app.use('/api/rooms', roomRoutes);
+
+app.use((error, _req, res, _next) => {
+  if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
+    return res.status(400).json({ message: 'Invalid JSON body' });
+  }
+  return res.status(500).json({ message: 'Server error' });
+});
+
+const startServer = async () => {
+  await connectDB();
+  app.listen(port, () => console.log(`Server listening on port ${port}`));
+};
+
+startServer();
